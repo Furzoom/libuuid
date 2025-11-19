@@ -7,6 +7,14 @@ AC_CONFIG_HEADERS([config.h])
 AM_INIT_AUTOMAKE([foreign])
 LT_INIT
 
+AC_ARG_ENABLE([shared],
+    AS_HELP_STRING([--disable-shared], [Do not build shared libraries]),
+    [enable_shared=$enableval], [enable_shared=yes])
+
+AC_ARG_ENABLE([static],
+    AS_HELP_STRING([--disable-static], [Do not build static libraries]),
+    [enable_static=$enableval], [enable_static=yes])
+
 # Checks for programs.
 AC_PROG_CC
 
@@ -44,7 +52,7 @@ PACKAGE_VERSION_RELEASE=$(echo $PACKAGE_VERSION | awk -F. '{print $3}')
 LIBUUID_VERSION="$PACKAGE_VERSION_MAJOR.$PACKAGE_VERSION_MINOR.$PACKAGE_VERSION_RELEASE"
 LIBUUID_LT_MAJOR=1
 LIBUUID_LT_MINOR=0
-LIBUUID_LT_MICRO=0
+LIBUUID_LT_MICRO=4
 LIBUUID_VERSION_INFO=`expr $LIBUUID_LT_MAJOR + $LIBUUID_LT_MINOR`:$LIBUUID_LT_MICRO:$LIBUUID_LT_MINOR
 AC_SUBST([LIBUUID_VERSION])
 AC_SUBST([LIBUUID_VERSION_INFO])
